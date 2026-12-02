@@ -138,6 +138,24 @@ footer{text-align:center;color:var(--muted);padding:0 0 40px;font-size:.9rem}
 .chips span:hover{border-color:var(--b);background:color-mix(in srgb,var(--b) 18%,transparent)}
 @keyframes chip{from{opacity:0;transform:translateY(16px) scale(.8)}to{opacity:1;transform:none}}
 @media(max-width:860px){.sx{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;padding-bottom:6px}.tab{white-space:nowrap;flex:none}.tab[aria-selected=true],.tab:hover{transform:none}}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:start}
+.plist{display:flex;flex-direction:column;gap:12px;position:sticky;top:90px}
+.pj{cursor:pointer;padding:16px;border-radius:22px;border:1px solid var(--line);background:var(--surface);transition:border-color .3s,box-shadow .3s,transform .3s}
+.pj:hover{transform:translateX(4px)}.pj .top{display:flex;gap:14px;align-items:center}
+.pj .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;flex:none}
+.pj h3{font-size:1.15rem}.pj small{color:var(--b)}
+.pj .xp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}.pj[aria-selected=true] .xp{grid-template-rows:1fr}.pj .xp>div{overflow:hidden}
+.pj[aria-selected=true]{border-color:var(--a);box-shadow:var(--shadow)}.pj p{color:var(--muted);font-size:.93rem;margin:12px 0}
+.pj .btn{padding:9px 20px;font-size:.9rem}
+.tk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tkbar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.95rem;min-height:40px}
+.tkbar b{color:var(--text)}.tkbar button{background:none;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.85rem}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;transition:opacity .35s}
+.grp h4{font:800 1rem 'Bricolage Grotesque',sans-serif;margin-bottom:10px}
+.ch{display:inline-block;margin:0 6px 6px 0;padding:5px 11px;border-radius:99px;font-size:.8rem;border:1px solid var(--line);background:color-mix(in srgb,var(--a) 8%,transparent);transition:all .35s}
+.tk.focus .ch{opacity:.25}.tk.focus .ch.on{opacity:1;background:var(--a);color:#fff;border-color:transparent;transform:scale(1.06)}
+.tk.focus .grp:not(:has(.on)){opacity:.35}
+@media(max-width:860px){.wk{grid-template-columns:1fr}.plist{position:static}}
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
 @media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center}.cta{justify-content:center}.work,.stats{grid-template-columns:1fr 1fr}.work{grid-template-columns:1fr}nav div a:not(.btn){display:none}.stage{min-height:560px}}
@@ -184,21 +202,12 @@ footer{text-align:center;color:var(--muted);padding:0 0 40px;font-size:.9rem}
 </section>
 
 <section id="work">
-<h2 class="rv">Selected work</h2>
-<p class="lead rv">Enterprise apps across retail, healthcare, life sciences and telecom.</p>
-<div class="work">
-<article class="card rv"><div class="art" style="background:linear-gradient(135deg,#ff8a5c,#ff4d8d)">🍩</div><h3>White-label commerce app</h3><small style="color:var(--b)">Quick-service restaurant client</small><p>Scalable multi-brand app with bag, checkout, card management, tipping and animated Mastercard and Visa payments.</p><div class="tags"><small>React Native</small><small>Redux Toolkit</small><small>Auth0</small></div></article>
-<article class="card rv"><div class="art" style="background:linear-gradient(135deg,#5b4bff,#3fb0ff)">🔧</div><h3>Retailer Mobile Assistant</h3><small style="color:var(--b)">National hardware retailer</small><p>Rebuilt from Xamarin to React Native with a timeline view and Zebra DataWedge barcode scanning for store associates.</p><div class="tags"><small>Xamarin → RN</small><small>DataWedge</small><small>Zebra</small></div></article>
-<article class="card rv"><div class="art" style="background:linear-gradient(135deg,#14b8a6,#7be495)">🤖</div><h3>MCP server for JIRA, GitLab and Figma</h3><small style="color:var(--b)">Developer productivity</small><p>Gives teams one place to reach project, design and code information, plus AI-assisted code reviews in GitLab CI/CD.</p><div class="tags"><small>MCP</small><small>Claude Code</small><small>GitLab CI/CD</small></div></article>
-<article class="card rv"><div class="art" style="background:linear-gradient(135deg,#f5b83d,#ff7a4d)">⌨️</div><h3>Developer operations CLI</h3><small style="color:var(--b)">Internal tooling</small><p>TypeScript CLI for project scaffolding, environment setup and release versioning, published for reuse.</p><div class="tags"><small>Commander</small><small>Inquirer</small><small>Chalk</small></div></article>
-</div>
+<h2 class="rv">Selected work and toolkit</h2>
+<p class="lead rv">Choose a project to light up the tools I used on it. Everything is grouped by what it does.</p>
+<div class="wk rv"><div class="plist" id="plist" role="tablist" aria-orientation="vertical" aria-label="Projects"></div><div class="tk" id="skills"></div></div>
 </section>
 
-<section id="skills">
-<h2 class="rv">Skills and tools</h2>
-<p class="lead rv">Pick an area to see what I use and how. Deep on the mobile platforms, comfortable across the whole delivery pipeline.</p>
-<div class="sx rv"><div class="tabs" id="tabs" role="tablist" aria-label="Skill areas"></div><div class="panel" id="panel" role="tabpanel"></div></div>
-</section>
+
 
 <section id="about">
 <h2 class="rv">By the numbers</h2>
@@ -317,18 +326,22 @@ const CS={'White-label commerce app':['Solution Architect · Cognizant · Quick-
 'MCP server for JIRA, GitLab and Figma':['Developer productivity · Quick-service restaurant client','Product, design and engineering information lived in three separate tools.','Designed and built an MCP server connecting JIRA, GitLab and Figma. Also set up GitLab CI/CD workflows that use AI tools such as Claude Code and GitHub Copilot to automate code reviews.','MCP, Node JS, GitLab CI/CD, Claude Code, GitHub Copilot'],
 'Developer operations CLI':['Internal tooling · Selected project','Repeat setup and release tasks cost developers time on every new project.','Built a TypeScript CLI for project scaffolding, environment setup and release versioning, with interactive prompts and color-coded output. Packaged and published it for reuse across projects.','TypeScript, Commander, Inquirer, Chalk']};
 const md=document.getElementById('modal'),sh=document.getElementById('sheet');
-document.querySelectorAll('.work .card').forEach(c=>{const k=c.querySelector('h3').textContent;if(!CS[k])return;c.dataset.cs=1;c.tabIndex=0;c.setAttribute('role','button');
-c.insertAdjacentHTML('beforeend','<span class="more">Read case study</span>');
-const open=()=>{const d=CS[k];sh.innerHTML='<h3>'+k+'</h3><small style="color:var(--b)">'+d[0]+'</small><h4>Challenge</h4><p>'+d[1]+'</p><h4>What I did</h4><p>'+d[2]+'</p><h4>Stack</h4><div class="tags">'+d[3].split(', ').map(x=>'<small>'+x+'</small>').join('')+'</div><button class="btn" id="x">Close</button>';
+window.openCS=k=>{const d=CS[k];if(!d)return;sh.innerHTML='<h3>'+k+'</h3><small style="color:var(--b)">'+d[0]+'</small><h4>Challenge</h4><p>'+d[1]+'</p><h4>What I did</h4><p>'+d[2]+'</p><h4>Stack</h4><div class="tags">'+d[3].split(', ').map(x=>'<small>'+x+'</small>').join('')+'</div><button class="btn" id="x">Close</button>';
 md.classList.add('open');document.getElementById('x').focus();document.getElementById('x').onclick=()=>md.classList.remove('open')};
-c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter')open()}});
 md.onclick=e=>{if(e.target===md)md.classList.remove('open')};addEventListener('keydown',e=>{if(e.key==='Escape')md.classList.remove('open')});
-// skills explorer
-const SK=[["📱", "Mobile and languages", "Five years of React Native and seven of Xamarin, so I know where the platforms differ and where they match.", ["React Native", "TypeScript", "JavaScript (ES6+)", "React JS", "Xamarin MAUI", "Xamarin.Forms", "Xamarin Native", ".NET", "C#", "Python (basics)"]], ["🧩", "State and architecture", "Scalable structures for white-label apps and cross-platform migrations from Xamarin to React Native.", ["Redux Toolkit", "Redux", "Redux Thunk", "Context API", "White-label architecture", "Xamarin to React Native migration"]], ["🔌", "APIs and backend", "Authentication flows and API layers, plus Node services for tooling.", ["REST APIs", "Axios", "Authentication flows", "Node JS", "Express JS"]], ["🎨", "UI, motion and accessibility", "Smooth, accessible interfaces that meet AAA standards, with payment and feedback animations.", ["React Navigation", "Reanimated", "Gesture Handler", "Lottie", "Deep linking (Branch.io)", "Custom toasts", "AAA accessibility"]], ["🔐", "Security and identity", "Protecting sessions, credentials and network traffic.", ["Auth0", "Certificate pinning", "Keychain"]], ["💳", "Engagement, maps and payments", "Push, in-app messaging, experimentation, location and native payment flows.", ["Firebase", "Airship", "Optimizely", "Apptentive", "Radar", "Native payments", "Wallet manager", "Apple Pay", "Google Pay"]], ["📊", "Monitoring and content", "Seeing how apps behave in production and managing content without a release.", ["AppCenter", "Quantum Metric", "Splunk", "Contentful"]], ["🚀", "CI/CD and releases", "Pipelines and versioning that make phased rollouts routine.", ["GitLab CI/CD", "Azure DevOps", "GitHub workflows", "Fastlane", "EAS Build", "Git", "Release versioning"]], ["🧪", "Testing and performance", "Catching problems early and keeping startup and bundle size lean.", ["React Native Testing Library", "Maestro E2E", "Reactotron", "Flipper", "React DevTools", "Bundle optimization", "Startup optimization"]], ["🤖", "AI-assisted development", "Using AI to review code faster and connect project tools.", ["Claude Code", "GitHub Copilot", "MCP server integration", "JIRA", "GitLab", "Figma"]], ["🛠️", "Devices and tooling", "Native tooling, hardware scanning and command-line utilities.", ["Android Studio", "Xcode", "CocoaPods", "Gradle", "Zebra DataWedge", "Commander.js", "Inquirer.js", "Chalk"]]];
-const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
-function pick(i){[...tabs.children].forEach((t,j)=>t.setAttribute('aria-selected',j===i));const d=SK[i];
-panel.innerHTML='<span class="big" aria-hidden="true">'+d[0]+'</span><h3>'+d[1]+'</h3><p>'+d[2]+'</p><div class="chips">'+d[3].map((c,k)=>'<span style="--d:'+(k*.05)+'s">'+c+'</span>').join('')+'</div>'}
-SK.forEach((d,i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.innerHTML='<span aria-hidden="true">'+d[0]+'</span>'+d[1];b.onclick=()=>pick(i);tabs.appendChild(b)});pick(0);
+// work + toolkit
+const G=[["Mobile", ["React Native", "React JS", "TypeScript", "JavaScript (ES6+)", "Xamarin MAUI", "Xamarin.Forms", "Xamarin Native", ".NET", "C#"]], ["State and architecture", ["Redux Toolkit", "Redux", "Redux Thunk", "Context API", "White-label architecture", "Xamarin to React Native migration"]], ["APIs and backend", ["REST APIs", "Axios", "Authentication flows", "Node JS", "Express JS", "Python (basics)"]], ["UI and motion", ["React Navigation", "Reanimated", "Gesture Handler", "Lottie", "Deep linking (Branch.io)", "AAA accessibility"]], ["Security and payments", ["Auth0", "Certificate pinning", "Keychain", "Native payments", "Wallet manager", "Apple Pay", "Google Pay"]], ["Engagement and monitoring", ["Firebase", "Airship", "Optimizely", "Apptentive", "Radar", "Quantum Metric", "Splunk", "Contentful", "AppCenter"]], ["Delivery and testing", ["GitLab CI/CD", "Azure DevOps", "GitHub workflows", "Fastlane", "EAS Build", "Release versioning", "Maestro E2E", "Testing Library", "Reactotron", "Flipper"]], ["AI and developer tools", ["Claude Code", "GitHub Copilot", "MCP server integration", "JIRA", "GitLab", "Figma", "Commander.js", "Inquirer.js", "Chalk"]], ["Devices and platforms", ["Zebra DataWedge", "Android Studio", "Xcode", "CocoaPods", "Gradle"]]],P=[["🍩", "linear-gradient(135deg,#ff8a5c,#ff4d8d)", "White-label commerce app", "Quick-service restaurant client", "One scalable app for multiple brands, with bag, checkout, card management, transaction history, tipping and animated payments.", ["React Native", "TypeScript", "Redux Toolkit", "Axios", "White-label architecture", "Auth0", "Native payments", "Wallet manager", "Apptentive", "Quantum Metric", "Splunk", "Optimizely", "Contentful", "Firebase", "Radar"]], ["🔧", "linear-gradient(135deg,#5b4bff,#3fb0ff)", "Retailer Mobile Assistant", "National hardware retailer", "Rebuilt from Xamarin in React Native, with a timeline view and Zebra barcode scanning for store associates.", ["React Native", "Xamarin to React Native migration", "Zebra DataWedge", "Xamarin Native"]], ["🤖", "linear-gradient(135deg,#14b8a6,#7be495)", "MCP server for JIRA, GitLab and Figma", "Developer productivity", "One place to reach project, design and code information, plus AI-assisted code reviews in GitLab CI/CD.", ["MCP server integration", "JIRA", "GitLab", "Figma", "Node JS", "GitLab CI/CD", "Claude Code", "GitHub Copilot"]], ["⌨️", "linear-gradient(135deg,#f5b83d,#ff7a4d)", "Developer operations CLI", "Internal tooling", "TypeScript CLI for project scaffolding, environment setup and release versioning, published for reuse.", ["TypeScript", "Node JS", "Commander.js", "Inquirer.js", "Chalk", "Release versioning"]]];
+const tk=document.getElementById('skills'),pl=document.getElementById('plist');
+tk.innerHTML='<div class="tkbar"><span id="tkmsg"></span><button id="all">Show all</button></div>'+G.map(g=>'<div class="grp"><h4>'+g[0]+'</h4>'+g[1].map(c=>'<span class="ch" data-t="'+c+'">'+c+'</span>').join('')+'</div>').join('');
+function sel(i){const p=P[i];[...pl.children].forEach((e,j)=>e.setAttribute('aria-selected',j===i));tk.classList.add('focus');let n=0;
+tk.querySelectorAll('.ch').forEach(c=>{const on=p[5].includes(c.dataset.t);c.classList.toggle('on',on);if(on)n++});
+document.getElementById('tkmsg').innerHTML='<b>'+n+' tools</b> used in '+p[2]}
+P.forEach((p,i)=>{const d=document.createElement('div');d.className='pj';d.tabIndex=0;d.setAttribute('role','tab');
+d.innerHTML='<div class="top"><div class="ic" style="background:'+p[1]+'">'+p[0]+'</div><div><h3>'+p[2]+'</h3><small>'+p[3]+'</small></div></div><div class="xp"><div><p>'+p[4]+'</p><button class="btn">Read case study</button></div></div>';
+d.onclick=()=>sel(i);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(i)}};
+d.querySelector('.btn').onclick=e=>{e.stopPropagation();openCS(p[2])};pl.appendChild(d)});
+document.getElementById('all').onclick=()=>{tk.classList.remove('focus');tk.querySelectorAll('.on').forEach(c=>c.classList.remove('on'));[...pl.children].forEach(e=>e.setAttribute('aria-selected','false'));document.getElementById('tkmsg').textContent='All tools, grouped by purpose'};
+sel(0);
 </script>
 </body>
 </html>
