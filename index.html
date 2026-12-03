@@ -25,6 +25,37 @@ nav a:hover{color:var(--a)}
 .btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 30px color-mix(in srgb,var(--a) 50%,transparent)}
 .btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
 section{padding:90px 5vw;max-width:1200px;margin:auto;position:relative}
+/* Projects stack - each project is a 2-col section */
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;padding:60px 0;border-top:1px solid var(--line)}
+.proj:first-child{border-top:none}
+.proj .detail{padding-right:20px}
+.proj .badge{display:inline-block;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--a) 14%,transparent);color:var(--a);font-size:.8rem;font-weight:600;margin-bottom:16px}
+.proj h3{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:6px;line-height:1.1}
+.proj .meta{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;color:var(--muted);font-size:.95rem}
+.proj .meta span{display:flex;align-items:center;gap:6px}
+.proj .meta i{font-style:normal;color:var(--b);font-weight:500}
+.proj .desc{color:var(--muted);line-height:1.7;margin-bottom:28px}
+.proj .psec{margin-bottom:24px}
+.proj h4{font-size:1.05rem;color:var(--b);margin-bottom:10px;font-weight:500}
+.proj .psec p{color:var(--muted);line-height:1.7}
+.proj .stack{display:flex;flex-wrap:wrap;gap:8px}
+.proj .stack span{padding:6px 14px;border-radius:99px;background:color-mix(in srgb,var(--a) 14%,transparent);font-size:.82rem;font-weight:500}
+.proj .phone-wrap{position:sticky;top:100px;display:grid;place-items:center}
+.proj .phone{width:300px;height:600px;border-radius:46px;background:#0b0c1a;padding:12px;box-shadow:var(--shadow),0 0 0 2px #2b2f5a;transform-style:preserve-3d;transition:transform .15s;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{margin-top:-16px}}
+.proj .screen{height:100%;border-radius:34px;overflow:hidden;position:relative;background:#101330;color:#fff}
+.proj .notch{position:absolute;top:10px;left:50%;width:100px;height:24px;border-radius:14px;background:#000;transform:translateX(-50%);z-index:3}
+.proj .slides{position:relative;height:100%}
+.proj .slide{position:absolute;inset:0;padding:56px 20px 20px;opacity:0;transform:translateX(40px);transition:.7s;display:flex;flex-direction:column;gap:14px}
+.proj .slide.on{opacity:1;transform:none}
+.proj .slide h4{font:800 1.4rem 'Bricolage Grotesque'}
+.proj .row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.09);border-radius:16px;padding:12px 14px;font-size:.9rem}
+.proj .row b{margin-left:auto;font-weight:500}
+.proj .btn{padding:14px;border-radius:16px;text-align:center;font-weight:600}
+.proj .slide-nav{display:flex;gap:8px;justify-content:center;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.proj .slide-nav button{width:10px;height:10px;border-radius:50%;border:none;background:rgba(255,255,255,.3);cursor:pointer;transition:background .2s,transform .2s}
+.proj .slide-nav button.active{background:var(--a);transform:scale(1.2)}
+@media(max-width:860px){.proj{grid-template-columns:1fr;gap:32px;padding:40px 0}.proj .detail{padding-right:0}.proj .phone-wrap{position:static;order:-1}.proj .phone{width:260px;height:520px;border-radius:42px}}
 /* hero */
 .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
 .b1{width:420px;height:420px;background:var(--a);top:-60px;right:-80px}
@@ -62,6 +93,89 @@ section{padding:90px 5vw;max-width:1200px;margin:auto;position:relative}
 .track{display:flex;gap:56px;width:max-content;animation:slide 28s linear infinite;font:800 1.8rem 'Bricolage Grotesque'}
 .track span{color:var(--muted);white-space:nowrap;transition:color .2s}.track span:hover{color:var(--a)}
 @keyframes slide{to{transform:translateX(-50%)}}
+/* hero new styles */
+.hero-content{display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-size:.9rem;letter-spacing:.15em;text-transform:uppercase;color:var(--a);font-weight:600}
+.hero-stats{display:flex;gap:32px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.hero-stats div{display:flex;flex-direction:column;gap:4px}
+.hero-stats b{line-height:1}
+.stage{position:relative;display:grid;place-items:center;perspective:1000px;min-height:590px}
+.phone-showcase{position:relative;display:grid;place-items:center}
+.phone-main{width:280px;height:560px;border-radius:44px;background:#0b0c1a;padding:12px;box-shadow:var(--shadow),0 0 0 2px #2b2f5a;transform-style:preserve-3d;transition:transform .15s;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{margin-top:-16px}}
+.phone-main .screen{height:100%;border-radius:34px;overflow:hidden;position:relative;background:#101330;color:#fff}
+.phone-main .notch{position:absolute;top:10px;left:50%;width:100px;height:24px;border-radius:14px;background:#000;transform:translateX(-50%);z-index:3}
+.phone-main .slides{position:relative;height:100%}
+.phone-main .slide{position:absolute;inset:0;padding:56px 20px 20px;opacity:0;transform:translateX(40px);transition:.7s;display:flex;flex-direction:column;gap:14px}
+.phone-main .slide.on{opacity:1;transform:none}
+.phone-main .slide h4{font:800 1.4rem 'Bricolage Grotesque'}
+.phone-main .hd{display:flex;align-items:center}
+.phone-main .badge{margin-left:auto;background:var(--b);border-radius:99px;padding:2px 11px;font-size:.78rem}
+.phone-main .row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.09);border-radius:16px;padding:12px 14px;font-size:.9rem}
+.phone-main .row b{margin-left:auto;font-weight:500}
+.phone-main .row span.e{font-size:1.4rem}
+.phone-main .slide.on .row{animation:rin .5s var(--d,0s) forwards}
+@keyframes rin{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.phone-main .add{width:26px;height:26px;border-radius:50%;background:var(--b);display:grid;place-items:center;font-weight:700;flex:none}
+.phone-main .slide.on .add.t{animation:tap 1s 1.3s}
+@keyframes tap{40%{transform:scale(.7)}70%{transform:scale(1.35);background:var(--c)}}
+.phone-main .cc{position:relative;height:130px;perspective:700px;flex:none}
+.phone-main .cc>div{position:absolute;inset:0;border-radius:16px;padding:14px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;font-size:.75rem}
+.phone-main .f1{background:linear-gradient(135deg,#1a3cff,#5b8cff)}
+.phone-main .f2{background:linear-gradient(135deg,#eb001b,#f79e1b);transform:rotateY(180deg)}
+.phone-main .slide.on .f1{animation:fl 3.4s .3s forwards}
+.phone-main .slide.on .f2{animation:fl2 3.4s .3s forwards}
+@keyframes fl{0%,35%{transform:rotateY(0)}55%,100%{transform:rotateY(180deg)}}
+@keyframes fl2{0%,35%{transform:rotateY(180deg)}55%,100%{transform:rotateY(360deg)}}
+.phone-main .tps{display:flex;gap:8px}
+.phone-main .tp{flex:1;text-align:center;padding:8px;border-radius:12px;background:rgba(255,255,255,.09);font-size:.8rem}
+.phone-main .slide.on .tp.s{animation:sel .4s 1.8s forwards}
+@keyframes sel{to{background:var(--a)}}
+.phone-main .paybtn{margin-top:auto;padding:14px;border-radius:16px;background:var(--c);color:#06231e;text-align:center;font-weight:700}
+.phone-main .slide.on .paybtn{animation:press .5s 2.9s}
+@keyframes press{50%{transform:scale(.93)}}
+.phone-main .gc{height:150px;flex:none;border-radius:20px;background:linear-gradient(135deg,var(--b),#ff4d8d 60%,var(--a));padding:16px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.phone-main .gc::after{content:"";position:absolute;top:0;bottom:0;width:60px;background:rgba(255,255,255,.35);transform:skewX(-20deg);left:-80px;animation:shine 2.4s infinite}
+@keyframes shine{to{left:130%}}
+.phone-main .gc strong{font:800 2rem 'Bricolage Grotesque'}
+.phone-main .slide.on .gc{animation:drop .7s cubic-bezier(.2,1.3,.4,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-8deg)}}
+.phone-main .sp{position:absolute;animation:tw 1.6s infinite}
+@keyframes tw{50%{transform:scale(1.7) rotate(20deg);opacity:.4}}
+.phone-main .bc{height:120px;flex:none;border-radius:14px;background:#fff;position:relative;overflow:hidden;display:flex;gap:3px;padding:14px}
+.phone-main .bc i{background:#111}
+.phone-main .bc::after{content:"";position:absolute;left:0;right:0;height:3px;background:#ff3b4d;box-shadow:0 0 14px #ff3b4d;top:0;animation:scan 1.2s ease-in-out infinite alternate}
+@keyframes scan{to{top:100%}}
+.phone-main .ck{width:90px;height:90px;margin:20px auto 6px;display:block}
+.phone-main .ck circle,.phone-main .ck path{fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:240;stroke-dashoffset:240}
+.phone-main .slide.on .ck circle{animation:dr .8s .2s forwards}
+.phone-main .slide.on .ck path{animation:dr .5s .9s forwards;stroke-dasharray:60;stroke-dashoffset:60}
+@keyframes dr{to{stroke-dashoffset:0}}
+.phone-main .cf{position:absolute;width:8px;height:12px;top:34%;left:50%;opacity:0;border-radius:2px}
+.phone-main .slide.on .cf{animation:burst 1.5s 1s forwards}
+@keyframes burst{from{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(540deg)}}
+.phone-main .push{position:absolute;top:34px;left:10px;right:10px;background:rgba(255,255,255,.96);color:#111;border-radius:16px;padding:10px 12px;font-size:.75rem;transform:translateY(-130px);z-index:4}
+.phone-main .slide.on .push{animation:ban 3s 1.6s forwards}
+@keyframes ban{12%,80%{transform:none}100%{transform:translateY(-130px)}}
+.phone-nav{display:flex;gap:8px;justify-content:center;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.phone-nav button{width:10px;height:10px;border-radius:50%;border:none;background:rgba(255,255,255,.3);cursor:pointer;transition:background .2s,transform .2s}
+.phone-nav button.active{background:var(--a);transform:scale(1.2)}
+.app-switcher{position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:10}
+.app-btn{width:56px;height:56px;border-radius:18px;border:none;background:var(--surface);box-shadow:var(--shadow);font-size:1.5rem;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;display:grid;place-items:center}
+.app-btn:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 16px 40px color-mix(in srgb,var(--a) 30%,transparent)}
+.app-btn.active{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;transform:translateY(-4px) scale(1.1);box-shadow:0 16px 40px color-mix(in srgb,var(--a) 40%,transparent)}
+.scroll-hint{position:absolute;bottom:-100px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:.85rem;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr;text-align:center;min-height:auto;padding:60px 5vw 40px}
+.hero-content{align-items:center}
+.hero-stats{justify-content:center;flex-wrap:wrap;gap:24px}
+.cta{justify-content:center}
+.stage{min-height:560px}
+.phone-main{width:250px;height:500px;border-radius:40px}
+.app-switcher{bottom:-50px}
+.scroll-hint{bottom:-80px}
+}
 /* work */
 h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:12px}
 .lead{color:var(--muted);max-width:52ch;margin-bottom:44px}
@@ -168,28 +282,116 @@ footer{text-align:center;color:var(--muted);padding:0 0 40px;font-size:.9rem}
 
 <section class="hero">
 <i class="blob b1"></i><i class="blob b2"></i>
-<div>
-<h1 id="hl" aria-label="I build apps people love.">I build apps people love.</h1>
-<p class="role">Mobile Application Lead &amp; Solution Architect building <em id="typed"></em><span class="caret"></span></p>
-<div class="cta"><a class="btn" href="#work">See my work</a><a class="btn ghost gh" href="https://github.com/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a class="btn ghost" href="#contact">Say hello</a></div>
+<div class="hero-content">
+<p class="eyebrow rv">Mobile Application Lead &amp; Solution Architect</p>
+<h1 id="hl" class="rv" aria-label="I build apps people love.">I build apps <span class="hl-emphasis" style="background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent">people love.</span></h1>
+<p class="role rv">12+ years shipping React Native, iOS &amp; Android apps for enterprise at scale<span class="caret"></span></p>
+<p id="typed" class="rv" style="font-size:1.1rem;color:var(--muted);min-height:1.5em"></p>
+<div class="cta rv"><a class="btn" href="#work">Explore projects →</a><a class="btn ghost gh" href="https://github.com/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a class="btn ghost" href="#contact">Say hello</a></div>
+<div class="hero-stats rv">
+<div><b data-n="12" style="font:800 2.8rem 'Bricolage Grotesque';background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent">0</b><span style="color:var(--muted);font-size:.85rem">Years</span></div>
+<div><b data-n="25" style="font:800 2.8rem 'Bricolage Grotesque';background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent">0</b><span style="color:var(--muted);font-size:.85rem">Apps shipped</span></div>
+<div><b data-n="6" style="font:800 2.8rem 'Bricolage Grotesque';background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent">0</b><span style="color:var(--muted);font-size:.85rem">Enterprise clients</span></div>
+<div><b data-n="5" style="font:800 2.8rem 'Bricolage Grotesque';background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent">0</b><span style="color:var(--muted);font-size:.85rem">Industries</span></div>
+</div>
 </div>
 <div class="stage" id="stage">
-<span class="chip c1">⚛ React Native</span><span class="chip c2">12+ years</span><span class="chip c3">📱 iOS + Android</span>
-<div class="phone" id="phone"><div class="screen"><div class="notch"></div>
-<div class="slide on"><div class="hd"><h4>Order</h4><span class="badge">Bag 1</span></div>
-<div class="row" style="--d:.1s"><span class="e">☕</span>Iced latte<b>$4.49</b><i class="add">+</i></div>
-<div class="row" style="--d:.25s"><span class="e">🍩</span>Glazed donut<b>$1.89</b><i class="add t">+</i></div>
-<div class="row" style="--d:.4s"><span class="e">🥪</span>Breakfast wrap<b>$5.29</b><i class="add">+</i></div>
+<div class="phone-showcase">
+<div class="phone-main" id="phoneMain"><div class="screen"><div class="notch"></div>
+<div class="slide on" data-app="commerce">
+<div class="hd"><h4>Order</h4><span class="badge">Bag 1</span></div>
+<div class="row" style="--d:.1s"><span class="e">☕</span>Iced Latte<b>$4.49</b><i class="add">+</i></div>
+<div class="row" style="--d:.25s"><span class="e">🍩</span>Glazed Donut<b>$1.89</b><i class="add t">+</i></div>
+<div class="row" style="--d:.4s"><span class="e">🥪</span>Breakfast Wrap<b>$5.29</b><i class="add">+</i></div>
 <div class="paybtn" style="background:var(--b);color:#fff">View bag</div></div>
-<div class="slide"><h4>Checkout</h4><div class="cc"><div class="f1"><b>VISA</b><span>•••• 4417</span></div><div class="f2"><b>Mastercard</b><span>•••• 9021</span></div></div>
+<div class="slide" data-app="commerce">
+<h4>Checkout</h4><div class="cc"><div class="f1"><b>VISA</b><span>•••• 4417</span></div><div class="f2"><b>Mastercard</b><span>•••• 9021</span></div></div>
 <div class="tps"><span class="tp">10%</span><span class="tp s">15%</span><span class="tp">20%</span></div>
-<div class="row" style="--d:.2s">Tip added<b>$0.96</b></div><div class="paybtn">Pay now</div></div>
-<div class="slide"><h4>Gift card</h4><div class="gc"><span>Gift card</span><strong data-count="50">$0.00</strong><span>Send with a message</span><span class="sp" style="top:14px;right:18px">✨</span><span class="sp" style="top:60px;right:50px;animation-delay:.5s">✦</span></div>
-<div class="row" style="--d:.5s"><span class="e">🎁</span>Send to a friend<b>›</b></div><div class="paybtn" style="background:var(--b);color:#fff">Add to wallet</div></div>
-<div class="slide"><h4>Scan items</h4><div class="bc"><i style="flex:1"></i><i style="flex:2"></i><i style="flex:1"></i><i style="flex:3"></i><i style="flex:3"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:3"></i><i style="flex:2"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:2"></i><i style="flex:2"></i><i style="flex:1"></i></div><div class="row" style="--d:1.6s"><span class="e">✔</span>Item added to order<b>x1</b></div><div class="row" style="--d:2.1s"><span class="e">📦</span>Stock checked in store<b>Live</b></div></div>
-<div class="slide"><div class="push"><b>Order ready ☕</b><br>Your order is ready for pickup.</div><span class="cf" style="background:var(--b);--x:-90px;--y:-60px"></span><span class="cf" style="background:var(--c);--x:90px;--y:-70px"></span><span class="cf" style="background:var(--a);--x:-60px;--y:80px"></span><span class="cf" style="background:#ffd166;--x:70px;--y:90px"></span><span class="cf" style="background:var(--b);--x:-110px;--y:20px"></span><span class="cf" style="background:var(--c);--x:110px;--y:10px"></span><span class="cf" style="background:var(--a);--x:0px;--y:-100px"></span><span class="cf" style="background:#ffd166;--x:30px;--y:110px"></span><span class="cf" style="background:var(--b);--x:-40px;--y:-90px"></span><span class="cf" style="background:var(--c);--x:60px;--y:-30px"></span><svg class="ck" viewBox="0 0 90 90"><circle cx="45" cy="45" r="38"/><path d="M28 47l12 12 23-26"/></svg><h4 style="text-align:center">Order placed</h4><div class="row" style="--d:1.2s"><span class="e">⭐</span>Rewards earned<b>+120 pts</b></div></div>
+<div class="row" style="--d:.2s">Tip added<b>$1.38</b></div><div class="paybtn">Pay $12.55</div></div>
+<div class="slide" data-app="commerce">
+<h4>Gift Card</h4><div class="gc"><span>Gift card</span><strong data-count="50">$0.00</strong><span>Send with a message</span><span class="sp" style="top:14px;right:18px">✨</span><span class="sp" style="top:60px;right:50px;animation-delay:.5s">✦</span></div>
+<div class="row" style="--d:.5s"><span class="e">🎁</span>Add to Apple Wallet<b>›</b></div>
+<div class="row" style="--d:.7s"><span class="e">🤖</span>Add to Google Pay<b>›</b></div>
+<div class="paybtn" style="background:var(--b);color:#fff">Add to wallet</div></div>
+<div class="slide" data-app="commerce">
+<h4>Scan items</h4><div class="bc"><i style="flex:1"></i><i style="flex:2"></i><i style="flex:1"></i><i style="flex:3"></i><i style="flex:3"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:3"></i><i style="flex:2"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:2"></i><i style="flex:2"></i><i style="flex:1"></i></div><div class="row" style="--d:1.6s"><span class="e">✔</span>Item added to order<b>x1</b></div><div class="row" style="--d:2.1s"><span class="e">📦</span>Stock checked in store<b>Live</b></div></div>
+<div class="slide" data-app="commerce"><div class="push"><b>Order ready ☕</b><br>Your order is ready for pickup.</div><span class="cf" style="background:var(--b);--x:-90px;--y:-60px"></span><span class="cf" style="background:var(--c);--x:90px;--y:-70px"></span><span class="cf" style="background:var(--a);--x:-60px;--y:80px"></span><span class="cf" style="background:#ffd166;--x:70px;--y:90px"></span><span class="cf" style="background:var(--b);--x:-110px;--y:20px"></span><span class="cf" style="background:var(--c);--x:110px;--y:10px"></span><span class="cf" style="background:var(--a);--x:0px;--y:-100px"></span><span class="cf" style="background:#ffd166;--x:30px;--y:110px"></span><span class="cf" style="background:var(--b);--x:-40px;--y:-90px"></span><span class="cf" style="background:var(--c);--x:60px;--y:-30px"></span><svg class="ck" viewBox="0 0 90 90"><circle cx="45" cy="45" r="38"/><path d="M28 47l12 12 23-26"/></svg><h4 style="text-align:center">Order placed</h4><div class="row" style="--d:1.2s"><span class="e">⭐</span>Rewards earned<b>+120 pts</b></div></div>
+<div class="slide" data-app="retail">
+<h4>Retailer: Dashboard</h4>
+<div class="row" style="--d:.1s"><span class="e">📦</span>Orders today<b>24</b></div>
+<div class="row" style="--d:.2s"><span class="e">📋</span>Pending pickups<b>8</b></div>
+<div class="row" style="--d:.3s"><span class="e">🚚</span>Deliveries<b>12</b></div>
+<div class="row" style="--d:.4s"><span class="e">⏱</span>Avg process time<b>2m 14s</b></div>
+<div class="paybtn" style="background:var(--a);color:#fff">View dashboard</div></div>
+<div class="slide" data-app="retail">
+<h4>Retailer: Timeline</h4>
+<div class="row" style="--d:.1s"><span class="e">🕐</span>Order received<b>10:23 AM</b></div>
+<div class="row" style="--d:.2s"><span class="e">📦</span>Picked &amp; packed<b>10:45 AM</b></div>
+<div class="row" style="--d:.3s"><span class="e">🚚</span>Out for delivery<b>11:10 AM</b></div>
+<div class="row" style="--d:.4s"><span class="e">✅</span>Delivered<b>11:42 AM</b></div>
+<div class="paybtn">Track order</div></div>
+<div class="slide" data-app="retail">
+<h4>Retailer: Barcode Scan</h4>
+<div class="bc"><i style="flex:1"></i><i style="flex:2"></i><i style="flex:1"></i><i style="flex:3"></i><i style="flex:3"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:3"></i><i style="flex:2"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:2"></i><i style="flex:2"></i><i style="flex:1"></i></div>
+<div class="row" style="--d:1.6s"><span class="e">✔</span>SKU verified<b>AISLE-B-12</b></div>
+<div class="row" style="--d:2.1s"><span class="e">➕</span>Add to order<b>×3</b></div>
+<div class="paybtn" style="background:var(--b);color:#fff">Complete</div></div>
+<div class="slide" data-app="petco">
+<h4>Repeat Delivery</h4>
+<div class="row" style="--d:.1s"><span class="e">📕</span>Delivery frequency<b>Weekly · Biweekly · Monthly</b></div>
+<div class="row" style="--d:.2s"><span class="e">📦</span>Next delivery<b>Dec 15, 2024</b></div>
+<div class="row" style="--d:.3s"><span class="e">💰</span>Save 5% + free shipping<b>Auto-applied</b></div>
+<div class="row" style="--d:.4s"><span class="e">✏</span>Modify / Pause / Cancel<b>Anytime</b></div>
+<div class="paybtn" style="background:var(--c);color:#06231e">Manage delivery</div></div>
+<div class="slide" data-app="petco">
+<h4>Vital Care Benefits</h4>
+<div class="row" style="--d:.1s"><span class="e">🏥</span>Annual wellness exam<b>Included</b></div>
+<div class="row" style="--d:.2s"><span class="e">💊</span>Rx discounts<b>Up to 20% off</b></div>
+<div class="row" style="--d:.3s"><span class="e">🚚</span>Free shipping<b>No minimum</b></div>
+<div class="row" style="--d:.4s"><span class="e">🎁</span>Birthday reward<b>$10 credit</b></div>
+<div class="paybtn" style="background:var(--c);color:#06231e">View benefits</div></div>
+<div class="slide" data-app="telecom">
+<h4>Balance &amp; Bills</h4>
+<div class="row" style="--d:.1s"><span class="e">💰</span>Current balance<b>OMR 24.50</b></div>
+<div class="row" style="--d:.2s"><span class="e">📄</span>View last bill<b>Oct 2024</b></div>
+<div class="row" style="--d:.3s"><span class="e">💳</span>Pay with Apple Pay<b>Instant</b></div>
+<div class="row" style="--d:.4s"><span class="e">📈</span>Usage history<b>Data · Voice · SMS</b></div>
+<div class="paybtn" style="background:var(--a);color:#fff">Pay now</div></div>
+<div class="slide" data-app="telecom">
+<h4>Payments</h4>
+<div class="row" style="--d:.1s"><span class="e">💳</span>Saved cards<b>Visa •••• 4417</b></div>
+<div class="row" style="--d:.2s"><span class="e">🏦</span>Bank transfer<b>Instant</b></div>
+<div class="row" style="--d:.3s"><span class="e">📱</span>Mobile wallet<b>Enabled</b></div>
+<div class="row" style="--d:.4s"><span class="e">🔄</span>Auto-pay<b>Configured</b></div>
+<div class="paybtn">Add method</div></div>
+<div class="slide" data-app="abbvie">
+<h4>IBD Disk: Track</h4>
+<div class="row" style="--d:.1s"><span class="e">🎯</span>Symptom questionnaire<b>8 domains</b></div>
+<div class="row" style="--d:.2s"><span class="e">📈</span>Disease burden<b>0–100 visual disk</b></div>
+<div class="row" style="--d:.3s"><span class="e">📕</span>Daily/weekly entry<b>Quick tap</b></div>
+<div class="row" style="--d:.4s"><span class="e">🔔</span>Reminders<b>Custom schedule</b></div>
+<div class="paybtn" style="background:var(--a);color:#fff">Log symptoms</div></div>
+<div class="slide" data-app="abbvie">
+<h4>IBD Disk: Shared View</h4>
+<div class="row" style="--d:.1s"><span class="e">👨‍⚕</span>Doctor dashboard<b>Patient insights</b></div>
+<div class="row" style="--d:.2s"><span class="e">👤</span>Patient view<b>Simple &amp; clear</b></div>
+<div class="row" style="--d:.3s"><span class="e">🔗</span>Shared access<b>Consent-based</b></div>
+<div class="row" style="--d:.4s"><span class="e">💬</span>Notes &amp; flags<b>Clinical context</b></div>
+<div class="paybtn" style="background:var(--a);color:#fff">Share with doctor</div></div>
 </div></div>
-<div class="cap" id="cap">Ordering</div>
+<div class="phone-nav" id="phoneNav" aria-label="Slide navigation"></div>
+</div>
+<div class="app-switcher" id="appSwitcher" aria-label="Switch app demo">
+<button class="app-btn active" data-app="commerce" title="White-label commerce">🍩</button>
+<button class="app-btn" data-app="retail" title="Retailer assistant">🏪</button>
+<button class="app-btn" data-app="petco" title="Pet care retail">🐾</button>
+<button class="app-btn" data-app="telecom" title="Telecom B2B &amp; Consumer">📡</button>
+<button class="app-btn" data-app="abbvie" title="Life sciences pharma">💊</button>
+</div>
+<div class="scroll-hint" aria-hidden="true">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+<span>Scroll for projects</span>
+</div>
 </div>
 </section>
 
@@ -202,9 +404,9 @@ footer{text-align:center;color:var(--muted);padding:0 0 40px;font-size:.9rem}
 </section>
 
 <section id="work">
-<h2 class="rv">Selected work and toolkit</h2>
-<p class="lead rv">Choose a project to light up the tools I used on it. Everything is grouped by what it does.</p>
-<div class="wk rv"><div class="plist" id="plist" role="tablist" aria-orientation="vertical" aria-label="Projects"></div><div class="tk" id="skills"></div></div>
+<h2 class="rv">Projects &amp; Prototypes</h2>
+<p class="lead rv">Scroll through each project to see details and explore a live prototype of the mobile experience.</p>
+<div class="projects-stack" id="projectsStack"></div>
 </section>
 
 
@@ -286,17 +488,87 @@ ci+=del?-1:1;setTimeout(type,del?35:70)})();
 // marquee
 const tech=['React Native','TypeScript','Xamarin / MAUI','Redux Toolkit','Node JS','Auth0','Firebase','Reanimated','Maestro','GitLab CI/CD','Claude Code','MCP'];
 document.getElementById('track').innerHTML=[...tech,...tech].map(t=>'<span>'+t+'</span>').join('');
-// phone screens
-const slides=[...document.querySelectorAll('.slide')];let si=0;
-const caps=['Ordering','Checkout and tipping','Gift cards','Barcode scanning','Order placed'],cap=document.getElementById('cap');
-function show(n){slides[si].classList.remove('on');si=n;const sl=slides[si];sl.classList.add('on');cap.textContent=caps[si];
-sl.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count;let v=0;const iv=setInterval(()=>{v+=t/30;if(v>=t){v=t;clearInterval(iv)}el.textContent='$'+v.toFixed(2)},35)})}
-setInterval(()=>show((si+1)%slides.length),4600);
+// phone screens - hero phone showcase with app switcher
+const phoneMain=document.getElementById('phoneMain');
+const phoneNav=document.getElementById('phoneNav');
+const appSwitcher=document.getElementById('appSwitcher');
+
+const appSlideMap={
+commerce:[0,1,2,3,4],
+retail:[5,6,7],
+petco:[8,9],
+telecom:[10,11],
+abbvie:[12,13]
+};
+const appNames={
+commerce:'White-label commerce',
+retail:'Retailer assistant',
+petco:'Pet care retail',
+telecom:'Telecom B2B & Consumer',
+abbvie:'Life sciences pharma'
+};
+let currentApp='commerce';
+let currentSlideIndex=0;
+let slideTimer=null;
+
+function buildNavForApp(app){
+const indices=appSlideMap[app];
+phoneNav.innerHTML=indices.map((_,i)=>'<button '+(i===0?'class="active"':'')+' data-index="'+i+'" aria-label="Slide '+(i+1)+'"></button>').join('');
+phoneNav.querySelectorAll('button').forEach(btn=>{
+btn.onclick=()=>{showSlide(parseInt(btn.dataset.index));};
+});
+}
+
+function showSlide(index){
+const indices=appSlideMap[currentApp];
+const slidesContainer=phoneMain.querySelector('.slides');
+const allSlides=[...slidesContainer.querySelectorAll('.slide')];
+const targetSlideIdx=indices[index];
+allSlides.forEach(sl=>sl.classList.remove('on'));
+allSlides[targetSlideIdx].classList.add('on');
+phoneNav.querySelectorAll('button').forEach((btn,i)=>btn.classList.toggle('active',i===index));
+currentSlideIndex=index;
+const sl=allSlides[targetSlideIdx];
+sl.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count;let v=0;const iv=setInterval(()=>{v+=t/30;if(v>=t){v=t;clearInterval(iv)}el.textContent='$'+v.toFixed(2)},35)});
+}
+
+function nextSlide(){
+const indices=appSlideMap[currentApp];
+showSlide((currentSlideIndex+1)%indices.length);
+}
+
+function resetTimer(){
+if(slideTimer)clearInterval(slideTimer);
+slideTimer=setInterval(nextSlide,5000);
+}
+
+function switchApp(app){
+currentApp=app;
+currentSlideIndex=0;
+appSwitcher.querySelectorAll('.app-btn').forEach(btn=>btn.classList.toggle('active',btn.dataset.app===app));
+buildNavForApp(app);
+showSlide(0);
+resetTimer();
+}
+
+buildNavForApp('commerce');
+resetTimer();
+
+appSwitcher.querySelectorAll('.app-btn').forEach(btn=>{
+btn.onclick=()=>{switchApp(btn.dataset.app);};
+});
+
 // 3D tilt on phone
-const stage=document.getElementById('stage'),phone=document.getElementById('phone');
+const stage=document.getElementById('stage');
 stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-phone.style.transform=`rotateY(${x*28}deg) rotateX(${-y*22}deg)`});
-stage.addEventListener('pointerleave',()=>phone.style.transform='');
+phoneMain.style.transform=`rotateY(${x*28}deg) rotateX(${-y*22}deg)`});
+stage.addEventListener('pointerleave',()=>phoneMain.style.transform='');
+
+// Click phone screen to advance slide
+phoneMain.querySelector('.screen').addEventListener('click',()=>{
+  nextSlide();
+  resetTimer();
+});
 // card tilt
 document.querySelectorAll('.card').forEach(c=>{
 c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -329,19 +601,920 @@ const md=document.getElementById('modal'),sh=document.getElementById('sheet');
 window.openCS=k=>{const d=CS[k];if(!d)return;sh.innerHTML='<h3>'+k+'</h3><small style="color:var(--b)">'+d[0]+'</small><h4>Challenge</h4><p>'+d[1]+'</p><h4>What I did</h4><p>'+d[2]+'</p><h4>Stack</h4><div class="tags">'+d[3].split(', ').map(x=>'<small>'+x+'</small>').join('')+'</div><button class="btn" id="x">Close</button>';
 md.classList.add('open');document.getElementById('x').focus();document.getElementById('x').onclick=()=>md.classList.remove('open')};
 md.onclick=e=>{if(e.target===md)md.classList.remove('open')};addEventListener('keydown',e=>{if(e.key==='Escape')md.classList.remove('open')});
-// work + toolkit
-const G=[["Mobile", ["React Native", "React JS", "TypeScript", "JavaScript (ES6+)", "Xamarin MAUI", "Xamarin.Forms", "Xamarin Native", ".NET", "C#"]], ["State and architecture", ["Redux Toolkit", "Redux", "Redux Thunk", "Context API", "White-label architecture", "Xamarin to React Native migration"]], ["APIs and backend", ["REST APIs", "Axios", "Authentication flows", "Node JS", "Express JS", "Python (basics)"]], ["UI and motion", ["React Navigation", "Reanimated", "Gesture Handler", "Lottie", "Deep linking (Branch.io)", "AAA accessibility"]], ["Security and payments", ["Auth0", "Certificate pinning", "Keychain", "Native payments", "Wallet manager", "Apple Pay", "Google Pay"]], ["Engagement and monitoring", ["Firebase", "Airship", "Optimizely", "Apptentive", "Radar", "Quantum Metric", "Splunk", "Contentful", "AppCenter"]], ["Delivery and testing", ["GitLab CI/CD", "Azure DevOps", "GitHub workflows", "Fastlane", "EAS Build", "Release versioning", "Maestro E2E", "Testing Library", "Reactotron", "Flipper"]], ["AI and developer tools", ["Claude Code", "GitHub Copilot", "MCP server integration", "JIRA", "GitLab", "Figma", "Commander.js", "Inquirer.js", "Chalk"]], ["Devices and platforms", ["Zebra DataWedge", "Android Studio", "Xcode", "CocoaPods", "Gradle"]]],P=[["🍩", "linear-gradient(135deg,#ff8a5c,#ff4d8d)", "White-label commerce app", "Quick-service restaurant client", "One scalable app for multiple brands, with bag, checkout, card management, transaction history, tipping and animated payments.", ["React Native", "TypeScript", "Redux Toolkit", "Axios", "White-label architecture", "Auth0", "Native payments", "Wallet manager", "Apptentive", "Quantum Metric", "Splunk", "Optimizely", "Contentful", "Firebase", "Radar"]], ["🔧", "linear-gradient(135deg,#5b4bff,#3fb0ff)", "Retailer Mobile Assistant", "National hardware retailer", "Rebuilt from Xamarin in React Native, with a timeline view and Zebra barcode scanning for store associates.", ["React Native", "Xamarin to React Native migration", "Zebra DataWedge", "Xamarin Native"]], ["🤖", "linear-gradient(135deg,#14b8a6,#7be495)", "MCP server for JIRA, GitLab and Figma", "Developer productivity", "One place to reach project, design and code information, plus AI-assisted code reviews in GitLab CI/CD.", ["MCP server integration", "JIRA", "GitLab", "Figma", "Node JS", "GitLab CI/CD", "Claude Code", "GitHub Copilot"]], ["⌨️", "linear-gradient(135deg,#f5b83d,#ff7a4d)", "Developer operations CLI", "Internal tooling", "TypeScript CLI for project scaffolding, environment setup and release versioning, published for reuse.", ["TypeScript", "Node JS", "Commander.js", "Inquirer.js", "Chalk", "Release versioning"]]];
-const tk=document.getElementById('skills'),pl=document.getElementById('plist');
-tk.innerHTML='<div class="tkbar"><span id="tkmsg"></span><button id="all">Show all</button></div>'+G.map(g=>'<div class="grp"><h4>'+g[0]+'</h4>'+g[1].map(c=>'<span class="ch" data-t="'+c+'">'+c+'</span>').join('')+'</div>').join('');
-function sel(i){const p=P[i];[...pl.children].forEach((e,j)=>e.setAttribute('aria-selected',j===i));tk.classList.add('focus');let n=0;
-tk.querySelectorAll('.ch').forEach(c=>{const on=p[5].includes(c.dataset.t);c.classList.toggle('on',on);if(on)n++});
-document.getElementById('tkmsg').innerHTML='<b>'+n+' tools</b> used in '+p[2]}
-P.forEach((p,i)=>{const d=document.createElement('div');d.className='pj';d.tabIndex=0;d.setAttribute('role','tab');
-d.innerHTML='<div class="top"><div class="ic" style="background:'+p[1]+'">'+p[0]+'</div><div><h3>'+p[2]+'</h3><small>'+p[3]+'</small></div></div><div class="xp"><div><p>'+p[4]+'</p><button class="btn">Read case study</button></div></div>';
-d.onclick=()=>sel(i);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(i)}};
-d.querySelector('.btn').onclick=e=>{e.stopPropagation();openCS(p[2])};pl.appendChild(d)});
-document.getElementById('all').onclick=()=>{tk.classList.remove('focus');tk.querySelectorAll('.on').forEach(c=>c.classList.remove('on'));[...pl.children].forEach(e=>e.setAttribute('aria-selected','false'));document.getElementById('tkmsg').textContent='All tools, grouped by purpose'};
-sel(0);
+// Projects & Prototypes data
+const PROJECTS=[
+  {
+    id:"commerce",
+    icon:"🍩",
+    gradient:"linear-gradient(135deg,#dd121a,#ff8a5c)",
+    title:"White-label commerce app",
+    client:"Quick-service restaurant client",
+    role:"Solution Architect · Cognizant · 2025–Present",
+    desc:"One scalable React Native app serving multiple brands without separate codebases. Delivered bag, checkout, gift cards, wallet, transaction history, tipping, and animated payment moments.",
+    challenge:"Needed one app that could serve multiple brands without a separate codebase for each, while maintaining distinct brand identities, loyalty programs, and meeting enterprise scale requirements.",
+    solution:"Designed a white-label architecture with brand configurations delivered via Contentful. Built brand-specific features: gift card management with add-to-wallet (Apple/Google Pay), transaction history with filtering, animated Mastercard/Visa payment moments with tip selection, and barcode scanning for loyalty. Integrated Apptentive for feedback, Quantum Metric for analytics, Optimizely for A/B testing, and Radar for geofencing. Set up AI-assisted code reviews in GitLab CI/CD and built an MCP server for JIRA, GitLab, and Figma.",
+    stack:[
+      "React Native",
+      "TypeScript",
+      "Redux Toolkit",
+      "Axios",
+      "White-label architecture",
+      "Auth0",
+      "Native payments",
+      "Wallet manager (Apple/Google Pay)",
+      "Gift card engine",
+      "Transaction history",
+      "Apptentive",
+      "Quantum Metric",
+      "Splunk",
+      "Optimizely",
+      "Contentful",
+      "Firebase",
+      "Radar"
+    ],
+    slides:[
+      {
+        title:"Order",
+        items:[
+          {
+            emoji:"☕",
+            name:"Iced Latte",
+            price:"$4.49"
+          },
+          {
+            emoji:"🍩",
+            name:"Glazed Donut",
+            price:"$1.89"
+          },
+          {
+            emoji:"🥪",
+            name:"Breakfast Wrap",
+            price:"$5.29"
+          }
+        ],
+        cta:{
+          text:"View bag",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"Checkout",
+        items:[
+          {
+            emoji:"💳",
+            name:"VISA •••• 4417",
+            price:""
+          },
+          {
+            emoji:"💳",
+            name:"Mastercard •••• 9021",
+            price:""
+          },
+          {
+            emoji:"💰",
+            name:"Tip: 15% ($1.38)",
+            price:"$1.38"
+          },
+          {
+            emoji:"🎁",
+            name:"Apply gift card",
+            price:"$10.00"
+          }
+        ],
+        cta:{
+          text:"Pay $12.55",
+          style:"background:#dd121a;color:#fff"
+        }
+      },
+      {
+        title:"Gift Card",
+        items:[
+          {
+            emoji:"🎁",
+            name:"Gift Card balance",
+            price:"$50.00"
+          },
+          {
+            emoji:"📱",
+            name:"Add to Apple Wallet",
+            price:"›"
+          },
+          {
+            emoji:"🤖",
+            name:"Add to Google Pay",
+            price:"›"
+          },
+          {
+            emoji:"📨",
+            name:"Send to a friend",
+            price:"›"
+          }
+        ],
+        cta:{
+          text:"Add to wallet",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"Scan items",
+        items:[
+          {
+            emoji:"📷",
+            name:"Barcode scanner",
+            price:"Ready"
+          },
+          {
+            emoji:"✔",
+            name:"Item added to order",
+            price:"x1"
+          },
+          {
+            emoji:"📦",
+            name:"Stock checked in store",
+            price:"Live"
+          }
+        ],
+        cta:{
+          text:"Complete",
+          style:"background:#dd121a;color:#fff"
+        }
+      },
+      {
+        title:"Order placed",
+        items:[
+          {
+            emoji:"☕",
+            name:"Order ready",
+            price:"Pickup now"
+          },
+          {
+            emoji:"⭐",
+            name:"Rewards earned",
+            price:"+120 pts"
+          }
+        ],
+        cta:{
+          text:"Done",
+          style:"background:#dd121a;color:#fff"
+        }
+      }
+    ]
+  },
+  {
+    id:"retail",
+    icon:"🏪",
+    gradient:"linear-gradient(135deg,#0033a0,#0066cc)",
+    title:"Consumer & Retailer Mobile Apps",
+    client:"National hardware retailer (Cognizant)",
+    role:"Solution Architect · Cognizant · Sep 2023 – Jan 2025",
+    desc:"Dual-app ecosystem: Consumer Mobile App for shoppers and Retailer Mobile Assistant for in-store associates. Consumer app handles product search, orders, payments, history, and subscriptions. Retailer app rebuilt from Xamarin to React Native with timeline UI and Zebra barcode scanning.",
+    challenge:"Two distinct user bases with different needs: consumers needed seamless shopping (search, orders, payments, subscriptions) while retail associates were slowed by a legacy Xamarin app with inefficient order entry. Needed unified architecture serving both.",
+    solution:"Consumer App: Built comprehensive React Native solution for product inquiries, order management, payment processing, order history, and subscription management with phased rollouts. Retailer Assistant: Complete Xamarin-to-React-Native redesign with timeline-view UI for intuitive order tracking. Integrated Zebra DataWedge for barcode scanning to eliminate manual entry. Managed gradual customer release via feature flags and Optimizely.",
+    stack:[
+      "React Native",
+      "Xamarin to React Native migration",
+      "Zebra DataWedge",
+      "Redux Toolkit",
+      "TypeScript",
+      "Axios",
+      "Auth0",
+      "Optimizely",
+      "Firebase",
+      "GitLab CI/CD",
+      "Feature flags",
+      "Phased rollout"
+    ],
+    slides:[
+      {
+        title:"Consumer: Home",
+        items:[
+          {
+            emoji:"🔍",
+            name:"Product search",
+            price:"Real-time inventory"
+          },
+          {
+            emoji:"🛒",
+            name:"Cart & checkout",
+            price:"Apple/Google Pay"
+          },
+          {
+            emoji:"📦",
+            name:"Order tracking",
+            price:"Live updates"
+          },
+          {
+            emoji:"🔄",
+            name:"Subscriptions",
+            price:"Auto-reorder"
+          }
+        ],
+        cta:{
+          text:"Shop now",
+          style:"background:#0033a0;color:#fff"
+        }
+      },
+      {
+        title:"Consumer: Orders",
+        items:[
+          {
+            emoji:"📋",
+            name:"Order history",
+            price:"Filter by date/status"
+          },
+          {
+            emoji:"💳",
+            name:"Payment methods",
+            price:"Saved cards + PayPal"
+          },
+          {
+            emoji:"🎫",
+            name:"Loyalty rewards",
+            price:"Points + perks"
+          },
+          {
+            emoji:"🔔",
+            name:"Notifications",
+            price:"Ship/delivery alerts"
+          }
+        ],
+        cta:{
+          text:"View orders",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"Retailer: Dashboard",
+        items:[
+          {
+            emoji:"📦",
+            name:"Orders today",
+            price:"24"
+          },
+          {
+            emoji:"📋",
+            name:"Pending pickups",
+            price:"8"
+          },
+          {
+            emoji:"🚚",
+            name:"Deliveries",
+            price:"12"
+          },
+          {
+            emoji:"⏱️",
+            name:"Avg process time",
+            price:"2m 14s"
+          }
+        ],
+        cta:{
+          text:"View dashboard",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"Retailer: Timeline",
+        items:[
+          {
+            emoji:"🕐",
+            name:"Order received",
+            price:"10:23 AM"
+          },
+          {
+            emoji:"📦",
+            name:"Picked & packed",
+            price:"10:45 AM"
+          },
+          {
+            emoji:"🚚",
+            name:"Out for delivery",
+            price:"11:10 AM"
+          },
+          {
+            emoji:"✅",
+            name:"Delivered",
+            price:"11:42 AM"
+          }
+        ],
+        cta:{
+          text:"Track order",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"Retailer: Barcode Scan",
+        items:[
+          {
+            emoji:"📷",
+            name:"Zebra scanner ready",
+            price:"DataWedge"
+          },
+          {
+            emoji:"✅",
+            name:"SKU verified",
+            price:"AISLE-B-12"
+          },
+          {
+            emoji:"➕",
+            name:"Add to order",
+            price:"×3"
+          },
+          {
+            emoji:"⚡",
+            name:"Auto-fill details",
+            price:"Instant"
+          }
+        ],
+        cta:{
+          text:"Complete",
+          style:"background:#0066cc;color:#fff"
+        }
+      }
+    ]
+  },
+  {
+    id:"petco",
+    icon:"🐾",
+    gradient:"linear-gradient(135deg,#00a651,#2ecc71)",
+    title:"Consumer Retail App — Pet Care",
+    client:"Pet specialty retailer (Cognizant)",
+    role:"Senior Software Engineer · Cognizant · Jul 2019 – Aug 2023",
+    desc:"Consumer mobile app built with React Native. Coordinated multiple offshore teams to deliver repeat delivery, payment methods, Vital Care benefits, push notifications, in-app messaging, and AAA accessibility compliance.",
+    challenge:"Needed to modernize the consumer app with new modules while coordinating multiple offshore teams. Required seamless repeat delivery, flexible payment options, loyalty benefits (Vital Care), and real-time engagement via push notifications and in-app messaging — all meeting AAA accessibility standards.",
+    solution:"Built new React Native modules for repeat delivery scheduling, payment method management, and Vital Care benefits tracking. Integrated Airship for push notifications, message center, in-app messaging, and event logging. Enforced AAA accessibility across the entire app (contrast, text scaling, VoiceOver/TalkBack, focus management). Managed phased releases and provided technical guidance to offshore teams.",
+    stack:[
+      "React Native",
+      "TypeScript",
+      "Redux Toolkit",
+      "Airship",
+      "Push notifications",
+      "Message center",
+      "In-app messaging",
+      "AAA accessibility",
+      "VoiceOver",
+      "TalkBack",
+      "Gradle",
+      "CocoaPods",
+      "GitLab CI/CD",
+      "Offshore coordination"
+    ],
+    slides:[
+      {
+        title:"Home",
+        items:[
+          {
+            emoji:"🐕",
+            name:"Shop by pet",
+            price:"Dog · Cat · More"
+          },
+          {
+            emoji:"🔁",
+            name:"Repeat Delivery",
+            price:"Schedule & save"
+          },
+          {
+            emoji:"💚",
+            name:"Vital Care",
+            price:"Benefits & rewards"
+          },
+          {
+            emoji:"🛒",
+            name:"Cart",
+            price:"3 items"
+          }
+        ],
+        cta:{
+          text:"Start shopping",
+          style:"background:#00a651;color:#fff"
+        }
+      },
+      {
+        title:"Repeat Delivery",
+        items:[
+          {
+            emoji:"📅",
+            name:"Delivery frequency",
+            price:"Weekly · Biweekly · Monthly"
+          },
+          {
+            emoji:"📦",
+            name:"Next delivery",
+            price:"Dec 15, 2024"
+          },
+          {
+            emoji:"💰",
+            name:"Save 5% + free shipping",
+            price:"Auto-applied"
+          },
+          {
+            emoji:"✏️",
+            name:"Modify / Pause / Cancel",
+            price:"Anytime"
+          }
+        ],
+        cta:{
+          text:"Manage delivery",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"Vital Care Benefits",
+        items:[
+          {
+            emoji:"🏥",
+            name:"Annual wellness exam",
+            price:"Included"
+          },
+          {
+            emoji:"💊",
+            name:"Rx discounts",
+            price:"Up to 20% off"
+          },
+          {
+            emoji:"🚚",
+            name:"Free shipping",
+            price:"No minimum"
+          },
+          {
+            emoji:"🎁",
+            name:"Birthday reward",
+            price:"$10 credit"
+          }
+        ],
+        cta:{
+          text:"View benefits",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"Payment Methods",
+        items:[
+          {
+            emoji:"💳",
+            name:"Visa •••• 4417",
+            price:"Default"
+          },
+          {
+            emoji:"💳",
+            name:"Mastercard •••• 9021",
+            price:""
+          },
+          {
+            emoji:"🍎",
+            name:"Apple Pay",
+            price:"Enabled"
+          },
+          {
+            emoji:"🤖",
+            name:"Google Pay",
+            price:"Enabled"
+          }
+        ],
+        cta:{
+          text:"Manage payments",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"Messages & Accessibility",
+        items:[
+          {
+            emoji:"📬",
+            name:"Message center",
+            price:"Airship powered"
+          },
+          {
+            emoji:"💬",
+            name:"In-app messaging",
+            price:"Support chat"
+          },
+          {
+            emoji:"♿",
+            name:"AAA accessible",
+            price:"WCAG 2.1 AAA"
+          },
+          {
+            emoji:"🔊",
+            name:"VoiceOver / TalkBack",
+            price:"Full support"
+          }
+        ],
+        cta:{
+          text:"Open messages",
+          style:"background:#2ecc71;color:#fff"
+        }
+      }
+    ]
+  },
+  {
+    id:"telecom",
+    icon:"📡",
+    gradient:"linear-gradient(135deg,#e60023,#ff6b35)",
+    title:"Telecom B2B & Consumer Mobile Apps",
+    client:"Telecom operator (Cognizant)",
+    role:"Module Lead · Cognizant · Sep 2017 – Jun 2019",
+    desc:"Dual-app delivery for a national telecom operator. B2B modules for service purchase, subscription, and connection management. Consumer app for balance checking, bill payments, payment history, and usage tracking. Also delivered a health insurance enrollment platform with underwriting system.",
+    challenge:"Needed to deliver multiple mobile solutions for a telecom operator: B2B service purchasing and subscription management, consumer-facing bill pay and usage tracking, plus a foundational web platform for health insurance enrollment with underwriting. Required guiding a five-member team through client engagements with clear scope, schedule, and risk communication.",
+    solution:"Built B2B modules enabling quick service purchase, subscription, and connection management. Delivered consumer app with balance inquiry, bill payment, bill history, and usage tracking. Designed foundational web platform for health insurance enrollment with integrated underwriting system. Managed team of five, defined project scope/schedule, communicated status and risks to client sponsors.",
+    stack:[
+      "React Native",
+      "TypeScript",
+      "Redux Toolkit",
+      "REST APIs",
+      "Axios",
+      "Authentication flows",
+      "Node JS",
+      "Express JS",
+      "Health insurance platform",
+      "Underwriting system",
+      "GitLab CI/CD",
+      "Team leadership",
+      "Client communication"
+    ],
+    slides:[
+      {
+        title:"B2B: Services",
+        items:[
+          {
+            emoji:"🛒",
+            name:"Purchase services",
+            price:"One-tap buy"
+          },
+          {
+            emoji:"📋",
+            name:"Subscribe to plans",
+            price:"Flexible options"
+          },
+          {
+            emoji:"🔗",
+            name:"Connect services",
+            price:"Instant activation"
+          },
+          {
+            emoji:"📊",
+            name:"Usage dashboard",
+            price:"Real-time"
+          }
+        ],
+        cta:{
+          text:"Explore services",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"Consumer: Balance & Bills",
+        items:[
+          {
+            emoji:"💰",
+            name:"Current balance",
+            price:"OMR 24.50"
+          },
+          {
+            emoji:"📄",
+            name:"View bills",
+            price:"Last 12 months"
+          },
+          {
+            emoji:"💳",
+            name:"Pay bill",
+            price:"Apple/Google Pay"
+          },
+          {
+            emoji:"📈",
+            name:"Usage history",
+            price:"Data · Voice · SMS"
+          }
+        ],
+        cta:{
+          text:"Pay now",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"Consumer: Payments",
+        items:[
+          {
+            emoji:"💳",
+            name:"Saved cards",
+            price:"Visa •••• 4417"
+          },
+          {
+            emoji:"🏦",
+            name:"Bank transfer",
+            price:"Instant"
+          },
+          {
+            emoji:"📱",
+            name:"Mobile wallet",
+            price:"Enabled"
+          },
+          {
+            emoji:"🔄",
+            name:"Auto-pay",
+            price:"Configured"
+          }
+        ],
+        cta:{
+          text:"Add method",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"Health Insurance",
+        items:[
+          {
+            emoji:"🏥",
+            name:"Enrollment portal",
+            price:"Web-based"
+          },
+          {
+            emoji:"📝",
+            name:"Underwriting system",
+            price:"Automated"
+          },
+          {
+            emoji:"👨‍⚕️",
+            name:"Plan comparison",
+            price:"Side-by-side"
+          },
+          {
+            emoji:"✅",
+            name:"Instant approval",
+            price:"Rules engine"
+          }
+        ],
+        cta:{
+          text:"Enroll now",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"Team & Delivery",
+        items:[
+          {
+            emoji:"👥",
+            name:"5-member team",
+            price:"Guided & mentored"
+          },
+          {
+            emoji:"📅",
+            name:"Scope & schedule",
+            price:"Defined & tracked"
+          },
+          {
+            emoji:"⚠️",
+            name:"Risk management",
+            price:"Proactive updates"
+          },
+          {
+            emoji:"🤝",
+            name:"Client sponsors",
+            price:"Regular sync"
+          }
+        ],
+        cta:{
+          text:"View case study",
+          style:"background:#ff6b35;color:#fff"
+        }
+      }
+    ]
+  },
+  {
+    id:"abbvie",
+    icon:"💊",
+    gradient:"linear-gradient(135deg,#007bff,#00d4ff)",
+    title:"Life Sciences Mobile Apps — Pharma",
+    client:"Biopharmaceutical client (Cognizant)",
+    role:"Senior Software Engineer · Cognizant · Sep 2016 – Aug 2017",
+    desc:"Two specialized mobile apps for a global biopharmaceutical client. Speaker Deck: presentation builder for medical reps to create custom slide decks and present with remote clickers. IBD Disk: symptom tracking app for patients and doctors to visualize disease burden.",
+    challenge:"Needed two distinct apps for a biopharma client: a presentation tool for field reps to assemble and deliver custom medicine presentations remotely, and a patient/doctor symptom tracker for inflammatory bowel disease (IBD) with visual disease burden scoring. Both required offline capability and intuitive UX for non-technical users.",
+    solution:"Speaker Deck: Built React Native app with slide library, drag-and-drop deck builder, remote clicker integration (Bluetooth), and offline presentation mode. IBD Disk: Created visual symptom tracker with interactive disk visualization, questionnaire flow, longitudinal trend charts, and PDF report generation for doctor visits. Coordinated with offshore team for delivery.",
+    stack:[
+      "React Native",
+      "TypeScript",
+      "Redux Toolkit",
+      "Bluetooth",
+      "Remote clicker",
+      "Offline storage",
+      "Chart.js",
+      "PDF generation",
+      "Medical data visualization",
+      "GitLab CI/CD",
+      "Offshore coordination"
+    ],
+    slides:[
+      {
+        title:"Speaker Deck: Library",
+        items:[
+          {
+            emoji:"📚",
+            name:"Slide library",
+            price:"500+ approved slides"
+          },
+          {
+            emoji:"🔍",
+            name:"Search & filter",
+            price:"By drug, topic, date"
+          },
+          {
+            emoji:"📥",
+            name:"Offline sync",
+            price:"Auto-download"
+          },
+          {
+            emoji:"👨‍⚕️",
+            name:"Rep dashboard",
+            price:"My decks"
+          }
+        ],
+        cta:{
+          text:"Build deck",
+          style:"background:#007bff;color:#fff"
+        }
+      },
+      {
+        title:"Speaker Deck: Present",
+        items:[
+          {
+            emoji:"🎯",
+            name:"Custom deck",
+            price:"12 slides selected"
+          },
+          {
+            emoji:"📱",
+            name:"Remote clicker",
+            price:"Bluetooth connected"
+          },
+          {
+            emoji:"📴",
+            name:"Offline mode",
+            price:"Ready"
+          },
+          {
+            emoji:"📊",
+            name:"Engagement analytics",
+            price:"Slide view time"
+          }
+        ],
+        cta:{
+          text:"Start presenting",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"IBD Disk: Track",
+        items:[
+          {
+            emoji:"🎯",
+            name:"Symptom questionnaire",
+            price:"8 domains"
+          },
+          {
+            emoji:"📈",
+            name:"Disease burden score",
+            price:"0–100 visual disk"
+          },
+          {
+            emoji:"📅",
+            name:"Daily/weekly entry",
+            price:"Quick tap"
+          },
+          {
+            emoji:"🔔",
+            name:"Reminders",
+            price:"Custom schedule"
+          }
+        ],
+        cta:{
+          text:"Log symptoms",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"IBD Disk: Trends",
+        items:[
+          {
+            emoji:"📊",
+            name:"Trend charts",
+            price:"30/90/365 days"
+          },
+          {
+            emoji:"🔴",
+            name:"Flare detection",
+            price:"Auto-alert"
+          },
+          {
+            emoji:"🩺",
+            name:"Doctor report",
+            price:"PDF export"
+          },
+          {
+            emoji:"🔒",
+            name:"HIPAA compliant",
+            price:"Encrypted"
+          }
+        ],
+        cta:{
+          text:"View report",
+          style:"background:var(--b);color:#fff"
+        }
+      },
+      {
+        title:"IBD Disk: Shared View",
+        items:[
+          {
+            emoji:"👨‍⚕️",
+            name:"Doctor dashboard",
+            price:"Patient insights"
+          },
+          {
+            emoji:"👤",
+            name:"Patient view",
+            price:"Simple & clear"
+          },
+          {
+            emoji:"🔗",
+            name:"Shared access",
+            price:"Consent-based"
+          },
+          {
+            emoji:"💬",
+            name:"Notes & flags",
+            price:"Clinical context"
+          }
+        ],
+        cta:{
+          text:"Share with doctor",
+          style:"background:#00d4ff;color:#fff"
+        }
+      }
+    ]
+  }
+];
+
+const stackEl=document.getElementById('projectsStack');
+function createProjectSection(p, index){
+const section=document.createElement('div');
+section.className='proj rv';
+section.style.transitionDelay=(index%3)*.08+'s';
+section.innerHTML=`
+<div class="detail">
+<span class="badge">${p.role.split('·')[0].trim()}</span>
+<h3>${p.title}</h3>
+<div class="meta">
+<span><i>${p.role}</i></span>
+<span><i>${p.client}</i></span>
+</div>
+<p class="desc">${p.desc}</p>
+<div class="psec">
+<h4>Challenge</h4>
+<p>${p.challenge}</p>
+</div>
+<div class="psec">
+<h4>Solution</h4>
+<p>${p.solution}</p>
+</div>
+<div class="stack">${p.stack.map(s=>'<span>'+s+'</span>').join('')}</div>
+</div>
+<div class="phone-wrap">
+<div class="phone"><div class="screen"><div class="notch"></div>
+<div class="slides" data-project="${p.id}">
+${p.slides.map((s,si)=>'<div class="slide '+(si===0?'on':'')+'"><h4>'+s.title+'</h4>'+s.items.map(it=>'<div class="row"><span class="e">'+it.emoji+'</span>'+it.name+'<b>'+it.price+'</b></div>').join('')+'<div class="btn" style="'+s.cta.style+'">'+s.cta.text+'</div></div>').join('')}
+</div>
+<div class="slide-nav" data-project="${p.id}">
+${p.slides.map((_,si)=>'<button '+(si===0?'class="active"':'')+' data-index="'+si+'" aria-label="Slide '+(si+1)+'"></button>').join('')}
+</div>
+</div></div>
+`;
+stackEl.appendChild(section);
+// Attach to scroll reveal observer immediately after DOM insertion
+io.observe(section);
+}
+
+// Initialize all projects
+PROJECTS.forEach((p,i)=>createProjectSection(p,i));
+
+// Slide navigation per project
+document.querySelectorAll('.slides').forEach(slidesContainer=>{
+const projectId=slidesContainer.dataset.project;
+const slides=[...slidesContainer.querySelectorAll('.slide')];
+const navContainer=document.querySelector(`.slide-nav[data-project="${projectId}"]`);
+const navButtons=[...navContainer.querySelectorAll('button')];
+let currentSlide=0;
+function showSlide(idx){
+slides.forEach((sl,si)=>sl.classList.toggle('on',si===idx));
+navButtons.forEach((btn,si)=>btn.classList.toggle('active',si===idx));
+currentSlide=idx;
+}
+navButtons.forEach((btn,idx)=>{
+btn.onclick=()=>showSlide(idx);
+});
+// Also allow clicking on slide to advance
+slides.forEach(sl=>{
+sl.onclick=()=>showSlide((currentSlide+1)%slides.length);
+});
+});
+
 </script>
 </body>
 </html>
