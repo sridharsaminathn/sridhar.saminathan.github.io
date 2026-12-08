@@ -72,6 +72,11 @@ nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-
 .sd{position:absolute;bottom:34px;left:50%;translate:-50% 0;display:flex;gap:8px}
 .sd i{width:30px;height:5px;border-radius:3px;background:rgba(255,255,255,.3);transition:background .3s,width .3s}
 .sd i.on{background:#fff;width:46px}.sd i{cursor:pointer;position:relative}.sd i::after{content:"";position:absolute;inset:-10px -3px}
+.cb{position:absolute;z-index:4;padding:8px 15px;border-radius:99px;font:600 .8rem 'Instrument Sans',sans-serif;white-space:nowrap;animation:chp .6s var(--d) backwards cubic-bezier(.2,1.4,.4,1),cf var(--f) ease-in-out infinite alternate;box-shadow:0 12px 26px #0005}
+.cb.m{background:#fff;color:#0c0b14}.cb.m::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pc);margin-right:8px}
+.cb.l{background:rgba(12,11,20,.6);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px)}
+@keyframes cf{from{transform:translateY(-8px)}to{transform:translateY(10px)}}
+@media(max-width:860px){.cb{font-size:.66rem;padding:5px 10px}.cb:nth-child(n+6){display:none}}
 .rail{position:absolute;right:2vw;top:50%;translate:0 -50%;display:grid;gap:12px;z-index:5}
 .rail button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:none;cursor:pointer;padding:0;transition:background .3s,scale .3s}
 .rail button.on{background:#fff;scale:1.4}
@@ -173,7 +178,7 @@ footer{text-align:center;color:#a29fbe;background:#0c0b14;padding:0 5vw 30px;fon
 <div id="story" aria-label="Selected work">
 <div class="pin" id="pin">
 <div class="txt" id="txt"></div>
-<div class="ph"><div class="phone" id="phone"><div class="scr" id="scrn"><div class="bar" id="bar"></div><div id="bd"></div></div></div><div class="chip" id="chip"></div><div class="sd" id="sd"></div></div>
+<div class="ph"><div class="phone" id="phone"><div class="scr" id="scrn"><div class="bar" id="bar"></div><div id="bd"></div></div></div><div id="chips"></div><div class="sd" id="sd"></div></div>
 <div class="rail" id="rail" aria-label="Choose project"></div>
 </div></div>
 
@@ -258,6 +263,12 @@ s:[['Deck builder',()=>`<div class="gd">${['Intro','Mechanism','Trial data','Saf
 ['IBD Disk',()=>R('Question','3 of 8')+`<div class="pgb"><i></i></div><p class="q">How much has abdominal pain affected you this week?</p>`+sg(['0','2','5','8','10'],2)+go('Next')],
 ['Disease burden',()=>`<svg class="dk" viewBox="-50 -50 100 100">${[34,22,40,28,18,36,26,30].map((L,k)=>`<g transform="rotate(${k*45})"><rect class="pt2" x="-5" y="${-L-8}" width="10" height="${L}" rx="5" style="--d:${k*.1}s"/></g>`).join('')}<circle r="12" fill="#14172b"/><text text-anchor="middle" dy=".35em" fill="#fff" font-size="9" font-weight="800">42</text></svg>`+R('Disease burden','Moderate',2)+go('Share with doctor')]]}
 ];
+const SL=['right:-4%;top:6%','left:0;top:15%','right:-8%;top:29%','left:3%;top:41%','right:-3%;top:54%','left:0;top:67%','right:-8%;top:78%','left:6%;top:89%'];
+P[0].b=[['Bag and checkout','m'],['Card payment animations','m'],['Transaction history','m'],['Always on latest React Native','m'],['Apptentive','l'],['Redux Toolkit','l'],['Contentful','l']];
+P[1].b=[['Product inquiries','m'],['Order management','m'],['Subscriptions','m'],['Timeline view','m'],['Zebra DataWedge','l'],['Optimizely','l'],['Redux Toolkit','l']];
+P[2].b=[['Repeat delivery','m'],['Vital Care benefits','m'],['Payment methods','m'],['Message center','m'],['Airship','l'],['VoiceOver and TalkBack','l'],['Redux Toolkit','l']];
+P[3].b=[['B2B purchase and subscribe','m'],['Balance and bills','m'],['Usage history','m'],['Payments','m'],['Node JS and Express','l'],['REST APIs','l'],['Redux Toolkit','l']];
+P[4].b=[['Custom slide decks','m'],['Remote clicker','m'],['Symptom questions','m'],['Disease burden disk','m'],['Offline storage','l'],['Bluetooth','l'],['Data visualization','l']];
 P[0].th=[DK,AR,BW,SN];P[1].th=Array(3).fill(AC);P[2].th=Array(3).fill(PT);P[3].th=Array(3).fill(OO);P[4].th=Array(4).fill(PH);
 const $=id=>document.getElementById(id),N=P.length,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.getElementById('story').style.setProperty('--n',N);
@@ -281,7 +292,7 @@ document.querySelectorAll('[data-n]').forEach(b=>{new IntersectionObserver((es,o
 let ci=-1,cs=-1;
 function showP(i){ci=i;cs=-1;const p=P[i];$('pin').style.setProperty('--pc',p.c);
 $('txt').innerHTML=`<p class="cnt">${i+1} of ${N}</p><h2>${p.n}</h2><p class="meta">${p.cl}, ${p.role}, ${p.yr}</p>${p.d.map(x=>'<div><h4>'+x[0]+'</h4><p class="c">'+x[1]+'</p></div>').join('')}<div class="tg2">${p.st.map(x=>'<small>'+x+'</small>').join('')}</div>`;
-const c=$('chip');c.textContent=p.k;c.style.animation='none';c.offsetWidth;c.style.animation='';
+$('chips').innerHTML=[[p.k,'m'],...p.b].map((x,k)=>`<span class="cb ${x[1]}" style="${SL[k]};--d:${.15+k*.12}s;--f:${3.4+k*.35}s">${x[0]}</span>`).join('');
 $('sd').innerHTML=p.s.map(()=>'<i></i>').join('');
 document.querySelectorAll('#rail button').forEach((b,k)=>b.classList.toggle('on',k===i));play()}
 function showS(s){cs=s;const x=P[ci].s[s];$('bar').textContent=x[0];const th=P[ci].th[s];$('scrn').style.cssText=th.css;$('pin').style.setProperty('--pc',th.pc);
